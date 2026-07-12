@@ -1,0 +1,58 @@
+import discord 
+from discord.ext import commands 
+import random 
+import os 
+
+intents = discord.Intents.default()
+
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents) 
+
+@bot.event
+async def on_ready():
+
+    print(f'Hai fatto 1\'accesso come {bot.user}')
+
+
+@bot.command()
+async def mem(ctx):
+    with open('images/mem1.png', 'rb') as f:
+        # Memorizziamo il file della libreria di Discord convertito in questa variabile!
+        picture = discord.File(f)
+   # Possiamo quindi inviare questo file come parametro!
+    await ctx.send(file=picture)
+
+@bot.command()
+async def ciao(ctx):
+    await ctx.send(f'Ciao! Sono un bot {bot.user}!')
+
+@bot.command()
+async def heh(ctx, count_heh = 5):
+    await ctx.send("he" * count_heh)
+
+@bot.command()
+async def decompplastica(ctx):
+    await ctx.send(f'la plastica ci mette da 20 a 600 anni per decomporsi!')
+
+@bot.command()
+async def decompcarta(ctx):
+    await ctx.send(f'la carta ci mette da 2 a 6 mesi per decomporsi molto raramente arriva ad un anno!')
+
+@bot.command()
+async def decompvetro(ctx):
+    await ctx.send(f'il vetro non si decompone e considerato un materiale eterno ma dopo circa 4000 anni o la terra lo ricopre o si spezzetta in pezzettini minusco che diventa una sasbbia fusa!')
+
+
+
+
+
+
+
+
+
+
+
+
+
+bot.run("")    
